@@ -184,6 +184,12 @@ if page == "Ennustus":
 
     if st.button("Ennusta"):
         sisend = pd.DataFrame([row])
+        model_features = list(model.feature_names_in_)
+        for col in model_features:
+            if col not in sisend.columns:
+                sisend[col] = 0
+        sisend = sisend[model_features]
+        
         prob = model.predict_proba(sisend)[0,1]
         
         st.metric(
